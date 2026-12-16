@@ -3,7 +3,7 @@ set -euo pipefail
 
 APP_NAME="Fetch TV Windows"
 EXEC_NAME="FetchTVWindows"
-VERSION="${1:-1.0.0}"
+VERSION="${1:-1.0.1}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BUILD_DIR="${SCRIPT_DIR}/build"
 APP_BUNDLE="${SCRIPT_DIR}/${APP_NAME}.app"
@@ -43,8 +43,14 @@ chmod +x "${APP_BUNDLE}/Contents/MacOS/${EXEC_NAME}"
 cp "${SCRIPT_DIR}/Info.plist" "${APP_BUNDLE}/Contents/Info.plist"
 cp "${SCRIPT_DIR}/AppIcon.icns" "${APP_BUNDLE}/Contents/Resources/AppIcon.icns"
 
-echo "Ad-hoc signing ${APP_NAME}.app..."
-codesign --force --deep --sign - "${APP_BUNDLE}"
+SIGN_IDENTITY="$(security find-identity -v -p codesigning 2>/dev/null | sed -n 's/.*"\(Apple Development:[^"]*\)".*/\1/p' | head -n 1 || true)"
+if [[ -n "${SIGN_IDENTITY}" ]]; then
+  echo "Signing ${APP_NAME}.app with ${SIGN_IDENTITY}..."
+  codesign --force --deep --sign "${SIGN_IDENTITY}" "${APP_BUNDLE}"
+else
+  echo "Ad-hoc signing ${APP_NAME}.app..."
+  codesign --force --deep --sign - "${APP_BUNDLE}"
+fi
 
 echo "Packaging ${ZIP_NAME}..."
 ditto -c -k --sequesterRsrc --keepParent "${APP_BUNDLE}" "${SCRIPT_DIR}/${ZIP_NAME}"

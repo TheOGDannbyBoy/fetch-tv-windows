@@ -9,6 +9,7 @@ When your MacBook is connected to a TV or external monitor—especially one that
 ## Features
 
 - **One-click recovery:** Moves all visible windows from external displays onto the built-in MacBook display.
+- **Fullscreen & video support:** Automatically exits fullscreen windows and browser tabs (such as YouTube) on external displays before bringing them back to your MacBook.
 - **Smart sizing & cascading:** Clamps oversized windows to fit the built-in visible area (respecting the menu bar and Dock) and cascades multiple windows so all remain accessible.
 - **Leaves MacBook windows untouched:** Windows already on the built-in display stay right where they are.
 - **Zero background footprint:** Runs once (`LSUIElement`), raises moved windows, and exits immediately.
